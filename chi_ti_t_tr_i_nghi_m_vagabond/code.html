@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vagabond - Journey Details</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#434749",
+                        "inverse-on-surface": "#f0f0f3",
+                        "background": "#f9f9fc",
+                        "primary": "#001e40",
+                        "surface-container-highest": "#e2e2e5",
+                        "on-tertiary-container": "#999c9e",
+                        "on-surface-variant": "#43474f",
+                        "surface": "#f9f9fc",
+                        "primary-container": "#003366",
+                        "tertiary-container": "#303436",
+                        "on-primary-fixed": "#001b3c",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-background": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#799dd6",
+                        "on-secondary-container": "#672c00",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#181c1e",
+                        "inverse-primary": "#a7c8ff",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fc8a40",
+                        "secondary-fixed": "#ffdbc9",
+                        "on-secondary-fixed": "#331200",
+                        "surface-variant": "#e2e2e5",
+                        "surface-tint": "#3a5f94",
+                        "secondary-fixed-dim": "#ffb68d",
+                        "inverse-surface": "#2f3133",
+                        "outline": "#737780",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-bright": "#f9f9fc",
+                        "surface-container": "#eeeef0",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-secondary-fixed-variant": "#763300",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "tertiary": "#1b1f21",
+                        "primary-fixed": "#d5e3ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d1",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1e",
+                        "secondary": "#9b4500",
+                        "surface-container-low": "#f3f3f6",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Noto Serif"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Noto Serif"],
+                        "headline-md-mobile": ["Noto Serif"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Noto Serif"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Parallax & Glass utilities */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-inverse-primary selection:text-primary">
+<!-- JSON Component: TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 transition-all duration-300">
+<!-- Brand -->
+<a class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-primary-fixed tracking-tight" href="#">
+            Vagabond
+        </a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-white/10 px-3 py-1 rounded-full" href="#">Explore</a>
+<!-- Active Tab Intent: Since this is an experience details page, 'Journeys' is the closest semantic parent. -->
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">Journeys</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-white/10 px-3 py-1 rounded-full" href="#">Community</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 shadow-[0_8px_24px_-4px_rgba(0,30,64,0.1)] hover:-translate-y-0.5 transition-all">
+                Share Your Story
+            </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[80px]">
+<!-- 1. Immersive Hero Section -->
+<section class="relative w-full h-[614px] md:h-[819px] parallax-bg flex items-end pb-16 md:pb-24 px-margin-mobile md:px-margin-desktop" data-alt="A breathtaking, ultra-high-resolution panoramic photograph of a deeply saturated sunset illuminating a rugged mountain range. The vibrant light mode aesthetic highlights sweeping valleys bathed in soft, golden hour light, contrasting with pristine white clouds. The mood is highly immersive and adventurous, evoking the sophisticated 'Digital Cartography' brand style with expansive skies and crisp natural details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCsa3LulIl_faYf_2JcjvKwy-elcNmxhcZ7jutweLnYBKqu37nBEiFbspFNGCACVSsqrpf-1-RaZ2MuYfD_aDMeDL_mug8RoGA-zNCpCRYsAtDFsCxqg1flZ-IRJL2gWK-YsITiAY3jkN_uA_AVzzRWKPEcgksU_dV-TJvwXwMfVjtONyK4rIkboVasU8t5bmH1ArhkModv_qakmaUJCZji-cu2YyBFcp0HlaR_4x9YIc3ROw7ky4Pecps2gechY5TfIKetKvHDpJI');">
+<!-- Gradient Overlay for Text Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<!-- Hero Content -->
+<div class="relative z-10 max-w-container-max mx-auto w-full text-on-primary">
+<div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-4 py-1.5 mb-6">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">Trekking in Sapa, Vietnam</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-4 text-white drop-shadow-lg">
+                    The Cloud Walkers' Route
+                </h1>
+<p class="font-body-lg text-body-lg max-w-2xl text-primary-fixed-dim opacity-90">
+                    A three-day ascent through emerald terraced fields and ancient mist-shrouded pathways, documenting the silent narrative of the mountains.
+                </p>
+</div>
+</section>
+<!-- 2. Content: Side-by-side Layout -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-gutter relative">
+<!-- Left Side: Long-form storytelling & Gallery -->
+<article class="md:col-span-8 pr-0 md:pr-12">
+<div class="prose max-w-none font-body-lg text-body-lg text-on-surface-variant leading-relaxed space-y-8">
+<p class="first-letter:font-display-lg first-letter:text-6xl first-letter:font-bold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                        The air thins subtly as you climb past the last visible settlement. The sensory experience of Sapa isn't just visual; it's the rhythm of your boots on the hard-packed earth, the sudden dampness of a low-hanging cloud rolling across the trail, and the distant, almost imperceptible sound of water rushing through bamboo pipes into the terraced paddies below.
+                    </p>
+<p>
+                        Our local guide, H'mong elder Mua, walked with a purposeful, unhurried gait that seemed to glide over the jagged rocks. "The mountains demand patience," she told us during our first rest stop, peeling a small green fruit. This journey was designed as a physical challenge, but it quickly became an exercise in mindfulness. The landscape enforces a slower pace, demanding that you look closer at the moss-draped stones rather than rushing toward the peak.
+                    </p>
+<!-- Embedded Bento Grid Gallery -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 my-12">
+<div class="col-span-2 row-span-2 rounded-xl overflow-hidden shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A vivid, high-resolution photograph capturing endless tiers of vibrant green rice terraces carved into steep mountain slopes. A light mist clings to the upper peaks in the background. The lighting is soft and diffused, perfectly aligning with a premium travel journal aesthetic. The scene conveys a profound sense of scale, tranquility, and ancient agricultural heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsoByN4GObnUfXfo56-_-jqsNGC_QntyUJlJFXBsLtyOWlJWYjtoHvGjV7t2GKjiE5wxJZec0iP1jHeAK3igVn2GM3suOAAM-VuPy5iA93sZxhqAw_6z4MVDIl-0KvmHM2OmCFBZxuCZEngONsbLjHpkbCVzfVD5kRN6VNfwV5OXxFVG-1Xehvmf2Br1zHHN8ULg7v2ee18ZcBCQdIaKqYbx3UKvmYhX1ZSx-tUzhiQhDv3Bcqu6ynOXgypTUJNFw30FGKqHd216wQ"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A close-up, highly detailed portrait of a local guide's weathered hands holding a finely woven traditional textile. The texture of the fabric and the lines on the hands are sharply in focus. The bright, natural light creates a warm, authentic mood, highlighting the tactile human element central to the 'Digital Cartography' brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBKGDvN38397n47wR1yjkWBpTWuRX1w4P2IawwntSlrCj15adTx9fACiKGThofpz4E5s_5LKLPc7x3l9epm9Zny4SFC6myHx2-e_M3xcNnUOxN8LKlJ6aJRgll2QA3FhDSHuGHT4fWtc8W8tyqTFToWpLoNPIZEAc9_Ham8-EYcdQb4s91WhJn3LyUmpL3QxhQjO5qpn6_qqEFEDRiAeaJ8Ksk8hBmGlaF5F9e6Vizo5a8fQaGGdpqviG6jBQUQsThxuHiJzAqSd03"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A macro photograph of morning dew delicately resting on lush bamboo leaves alongside a muddy mountain trail. The crisp, high-key lighting emphasizes the vibrant greens and clear water droplets. The shallow depth of field isolates the subject against a softly blurred, bright background, creating a calm, restorative visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZmGc_y-8heI_u85uI12YszsmMzKAxq6MQpfPrmy1fAd1u27QqjUXQu-pU6HIKr0BcS0KqOBKi2w9MjLiX754aCZz6vZ02f9y6OklYUVTP_TOgCleKHskfLmUJKBoOQgKLknqqRToWHN69c3x0ZiXzHP0qxsxusss7qXHlnwtMhjwVNSk8yd6-k6kOB2xycG-0Rnoos2oro3a8SUUa_usaSlqUVXkAq-5GmNQ2tM4KTEpwLrOwzbDwkoNrNvsLwa8o16mXnWJ1B_c"/>
+</div>
+</div>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary mt-16 mb-6">The Silence of Altitude</h2>
+<p>
+                        By the second day, the dense forests give way to alpine scrub. It's here that the true scale of the Hoang Lien Son range reveals itself. As the sunset painted the sky in hues of deep secondary orange and soft indigo, we sat in absolute silence. This is the moment we recorded for the audio log—the sound of wind sweeping over the ridge, unencumbered by modern civilization.
+                    </p>
+</div>
+</article>
+<!-- Right Side: Floating Info Box & Map -->
+<aside class="md:col-span-4 mt-12 md:mt-0 relative">
+<div class="sticky top-32 flex flex-col gap-8">
+<!-- Stats Card -->
+<div class="glass-panel p-8 rounded-2xl shadow-[0_8px_32px_-12px_rgba(0,30,64,0.08)] bg-surface-container-lowest">
+<div class="flex items-center justify-between mb-8 pb-6 border-b border-surface-container-highest">
+<h3 class="font-title-lg text-title-lg text-primary">Expedition Log</h3>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined">straighten</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Distance</p>
+<p class="font-title-lg text-title-lg text-primary mt-1">32 Kilometers</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-2 bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Elevation Gain</p>
+<p class="font-title-lg text-title-lg text-primary mt-1">1,840 Meters</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-2 bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined">thermostat</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Climate</p>
+<p class="font-title-lg text-title-lg text-primary mt-1">Alpine / 12°C - 20°C</p>
+</div>
+</div>
+</div>
+<!-- Trigger for Bottom Navigation Bar Media Player -->
+<button class="w-full mt-8 flex items-center justify-center gap-3 bg-secondary text-on-secondary py-4 rounded-xl font-label-md text-label-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined">headphones</span>
+                            Listen to Experience
+                        </button>
+</div>
+<!-- Mini Map Card -->
+<div class="rounded-2xl overflow-hidden shadow-[0_4px_24px_-12px_rgba(0,30,64,0.1)] border border-surface-container-highest relative h-64 bg-surface-container-low">
+<img class="w-full h-full object-cover opacity-60" data-alt="A stylized, top-down satellite or topographic map view of a mountainous region. The terrain is marked by winding contour lines and patches of deep green indicating dense forest, overlaid with a subtle light mode aesthetic UI element. A glowing, sunset orange pulse animation marks a specific trail point, creating a premium 'Digital Cartography' navigational feel." data-location="Sapa, Vietnam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzIrucGmOp0o41Ue3ebf_EN19wnEpjVh_48uq7VqMlmGJSrtUp6L_22m02xJte-BoueKgJq5pp1d1die2y79wFsPRP-oALgz4evP8DvV-M-KRG2JSR5fa6I-c8Cs1VScUJEqiYyP_zoTAERUf-oLbIBD1DwIyburwdpkF5kaYYkUc95q3id87jqADWMEHXJY76vLrFM3jIWNg_7LYRuZkGKb3GnRd4r9adifoe9hNrvxXSjdCkNyUmoBAnw4xUGICvxZHDVX8RYp83"/>
+<!-- Map UI Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center animate-ping absolute"></div>
+<div class="w-4 h-4 bg-secondary rounded-full border-2 border-white relative z-10 shadow-lg"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg border border-white/50 flex justify-between items-center">
+<span class="font-label-md text-label-md text-primary">View Full Route Map</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</div>
+</div>
+</div>
+</aside>
+</section>
+<!-- 4. Community Section -->
+<section class="border-t border-surface-container-high bg-surface-container-low/30 py-16 md:py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center justify-between mb-12">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary">Traveler Field Notes</h2>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-1">
+                        Add Note <span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Comment 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container-highest flex gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed-dim overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A bright, close-up portrait of a young woman with a relaxed smile, bathed in natural sunlight. The image serves as a high-quality user avatar within a clean, modern interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlR0Ie2aJBdLPExzdgo7qJuqN3xqPDl6BF6AqB1wMt_dlKBySTEqWGS0GWz2ByJAHCOuVAR8jRII0OXxS0O1YAjq0y6bnPS_RWfj6U5DoVcvlsZN8pms-zMRwWDEbYTeIsxLZqhlYRVqTSM-gZa_pEzDKKn6FKb65afczXrDpFq5EdIBhzjxW4naSjWM2Y3_3EZV2VbsfvKSJae9aAzPNL6ZpTQPm9I21ZCx9U0LrsC0tzQ5dJ7MPD9P2579A46SPm53DQ2SRjIQwP"/>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-title-lg text-title-lg text-primary text-base">Elena R.</span>
+<span class="text-on-surface-variant text-sm font-body-md">• 2 weeks ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Pack highly breathable layers. The mist in the early morning soaks through faster than rain. Also, the audio track captured the wind perfectly—it brought me right back to the ridge.
+                            </p>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-container-highest flex gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed-dim overflow-hidden flex-shrink-0 flex items-center justify-center text-secondary font-title-lg">
+                            M
+                        </div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-title-lg text-title-lg text-primary text-base">Marcus T.</span>
+<span class="text-on-surface-variant text-sm font-body-md">• 1 month ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Take the time to sit at the highest rest stop. Most groups rush past it to get to the homestay before dark, but the sunset from there is the highlight of the trip.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- JSON Component: Footer -->
+<footer class="w-full py-16 bg-surface-container-lowest dark:bg-tertiary">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Brand -->
+<div class="flex flex-col gap-4">
+<span class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Vagabond</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+                    Curating authentic digital cartography for the discerning traveler.
+                </p>
+</div>
+<!-- Links -->
+<div class="col-span-2 grid grid-cols-2 md:grid-cols-3 gap-8 pt-4 md:pt-0">
+<div class="flex flex-col gap-4 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Destinations</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">About Us</a>
+</div>
+<div class="flex flex-col gap-4 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Newsletter</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-4 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-16 pt-8 border-t border-surface-container-low flex flex-col md:flex-row items-center justify-between font-body-md text-body-md text-on-surface-variant opacity-60">
+<p>© 2024 Vagabond Digital Cartography. All rights reserved.</p>
+</div>
+</footer>
+<!-- JSON Component: BottomNavBar (Acting as the Integrated Audio Player) -->
+<!-- The prompt requires this to be used as a custom UI element based on the JSON specs -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl rounded-full bg-white/80 dark:bg-tertiary-container/80 backdrop-blur-2xl border border-white/20 shadow-[0_8px_24px_-4px_rgba(0,30,64,0.1)] flex justify-between items-center px-8 py-3 z-50">
+<!-- Track Info (Added to give context to the player) -->
+<div class="hidden sm:flex flex-col flex-1 pr-6">
+<span class="font-label-md text-label-md text-primary truncate">Sapa Ridge Ambient Wind</span>
+<span class="text-xs text-on-surface-variant font-body-md">01:24 / 04:30</span>
+</div>
+<!-- Controls Map from JSON -->
+<div class="flex items-center gap-6 flex-1 sm:flex-none justify-center">
+<!-- Inactive Tab: Progress -->
+<button aria-label="Progress" class="text-primary dark:text-primary-fixed p-3 hover:bg-primary/5 transition-all rounded-full flex items-center justify-center group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">linear_scale</span>
+</button>
+<!-- Active Tab: Play/Pause -->
+<button aria-label="Play/Pause" class="bg-secondary text-on-secondary rounded-full p-3 hover:bg-primary/5 hover:text-primary transition-all shadow-md Active: scale-98 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Inactive Tab: Volume -->
+<button aria-label="Volume" class="text-primary dark:text-primary-fixed p-3 hover:bg-primary/5 transition-all rounded-full flex items-center justify-center group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">volume_up</span>
+</button>
+</div>
+</div>
+</body></html>

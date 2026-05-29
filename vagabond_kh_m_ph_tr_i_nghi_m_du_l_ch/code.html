@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vagabond - Digital Cartography</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#434749",
+                        "inverse-on-surface": "#f0f0f3",
+                        "background": "#f9f9fc",
+                        "primary": "#001e40",
+                        "surface-container-highest": "#e2e2e5",
+                        "on-tertiary-container": "#999c9e",
+                        "on-surface-variant": "#43474f",
+                        "surface": "#f9f9fc",
+                        "primary-container": "#003366",
+                        "tertiary-container": "#303436",
+                        "on-primary-fixed": "#001b3c",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-background": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#799dd6",
+                        "on-secondary-container": "#672c00",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#181c1e",
+                        "inverse-primary": "#a7c8ff",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fc8a40",
+                        "secondary-fixed": "#ffdbc9",
+                        "on-secondary-fixed": "#331200",
+                        "surface-variant": "#e2e2e5",
+                        "surface-tint": "#3a5f94",
+                        "secondary-fixed-dim": "#ffb68d",
+                        "inverse-surface": "#2f3133",
+                        "outline": "#737780",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-bright": "#f9f9fc",
+                        "surface-container": "#eeeef0",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-secondary-fixed-variant": "#763300",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "tertiary": "#1b1f21",
+                        "primary-fixed": "#d5e3ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d1",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1e",
+                        "secondary": "#9b4500",
+                        "surface-container-low": "#f3f3f6",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Noto Serif"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Noto Serif"],
+                        "headline-md-mobile": ["Noto Serif"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Noto Serif"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-panel-darker {
+            background-color: rgba(249, 249, 252, 0.85);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Floating Button Shadow Tinted with Primary */
+        .shadow-floating {
+            box-shadow: 0 8px 24px -4px rgba(0, 30, 64, 0.15);
+        }
+
+        /* Ambient Image Fade */
+        .ambient-gradient-bottom {
+            background: linear-gradient(to top, rgba(249, 249, 252, 1) 0%, rgba(249, 249, 252, 0) 100%);
+        }
+
+        /* Material Icon Fill Utility */
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden selection:bg-secondary/20 selection:text-primary">
+<!-- TopNavBar Component -->
+<nav class="bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-primary-fixed tracking-tight hover:opacity-80 transition-opacity" href="#">
+                Vagabond
+            </a>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 scale-95 active:scale-90 transition-transform" href="#">Explore</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors hover:bg-white/10 px-3 py-1 rounded-full duration-300 scale-95 active:scale-90 transition-transform" href="#">Journeys</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors hover:bg-white/10 px-3 py-1 rounded-full duration-300 scale-95 active:scale-90 transition-transform" href="#">Community</a>
+</div>
+<!-- Trailing Action -->
+<button class="hidden md:flex items-center justify-center bg-secondary text-white font-label-md text-label-md px-6 py-2.5 rounded-full shadow-floating hover:bg-secondary/90 transition-all duration-300 scale-95 active:scale-90 shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)]">
+                Share Your Story
+            </button>
+<!-- Mobile Menu Icon (Visual only) -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full h-[870px] min-h-[600px] flex items-center justify-center overflow-hidden">
+<!-- Immersive Background -->
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" data-alt="A breathtaking, expansive view of a serene mountain lake nestled within the towering, snow-capped Swiss Alps at dawn. The scene is bathed in soft, ethereal, high-key morning light, creating a bright and modern aesthetic perfectly suited for a premium travel interface. The water is crystalline and calm, reflecting the majestic peaks under a vast, clear sky. The overall mood is deeply tranquil, inspiring a sense of awe and refined adventure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHoUyJAl6ceFtXbh51fzjr3h-ZqUZmnRqzxyDaSNlN7RRdkBzwVjm-BXjjF-9u73eWLMWBmqRrDM3EaX7yK4OVya9vAQnKY4MQuuLCLJAmw7yGv61H3N3qgTcaOdXMhhqrcA4VWufALU-mqJJlKq71S8xHIgSgNHrJseU0udef-XoBmb-tis712nl-pPf1x7lzRILK_yGs2pub2VHfaa_RANErlF7C9V7tgJWkGjLDljjH3xvtozYvu9CyGBgPJf9-7Cgk1jkYQ24o"/>
+</div>
+<!-- Ambient Gradient to blend into next section -->
+<div class="absolute bottom-0 w-full h-48 ambient-gradient-bottom z-10"></div>
+<!-- Hero Content Center Island -->
+<div class="relative z-20 px-margin-mobile md:px-margin-desktop w-full max-w-container-max flex flex-col items-center text-center mt-16">
+<div class="glass-panel-darker rounded-3xl p-8 md:p-12 shadow-[0_24px_48px_-12px_rgba(0,30,64,0.15)] max-w-3xl transform translate-y-8 opacity-0 animate-[fadeInUp_1s_ease-out_forwards]">
+<span class="inline-block px-4 py-1.5 rounded-full glass-panel font-label-md text-label-md text-secondary mb-6 border border-secondary/20">
+                        Immersive Audio Guides
+                    </span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6 leading-tight">
+                        Listen to the world.<br/>Share your journey.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-8">
+                        Experience digital cartography that transcends the map. Uncover hidden acoustic landscapes and narrative trails curated by discerning travelers.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+<button class="w-full sm:w-auto bg-secondary text-white font-label-md text-label-md px-8 py-4 rounded-full shadow-floating hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-4px_rgba(155,69,0,0.3)] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined icon-fill">play_circle</span>
+                            Start Exploring
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Journeys (Horizontal Layout) -->
+<section class="w-full bg-background pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative z-20">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary mb-2">Trending Journeys</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Acoustic trails currently captivating our community.</p>
+</div>
+<button class="hidden md:flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary transition-colors">
+                    View Map <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- Bento-style Grid for Journeys -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Feature Card -->
+<div class="md:col-span-8 group relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[16/9] cursor-pointer shadow-sm hover:shadow-floating transition-all duration-500">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed aerial perspective over the emerald waters of Ha Long Bay, Vietnam, showcasing towering limestone karsts emerging from the serene sea. The lighting is bright and diffuse, typical of a slightly overcast but luminous day, perfectly fitting a light-mode, premium digital cartography aesthetic. The scene evokes a profound sense of majestic isolation and timeless natural beauty, ideal for a high-end travel platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6IsHlSxcMo1W7fVkvwwxpq98SMsU3IDZs17W2pgNCKGf4A6a_seNqSraUdWaqtLyEdikYHje0gIuTPp21Fm69SkL2-Yo2zMOqAs13IybgIaGufpbRPx1W0WMv7xza-SYDT0xxFdcTqF1-1z-IQGAIm_5P_TYD45GQDuCPaFBV3SXOuzcTj6pGq1uTqAGahPuFsIT-We4pFBNMv60Rr2Adf8FXfctKjA9GrGcrwPGZeeCqoGlYMUx1Pj4IjOoG2C7IXHUwn0VyUulP"/>
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<!-- Content -->
+<div class="absolute inset-0 p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="glass-panel px-3 py-1 rounded-full font-label-md text-label-md text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm icon-fill text-secondary">star</span> 4.9
+                            </div>
+<button class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary hover:bg-white hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined icon-fill text-2xl">headphones</span>
+</button>
+</div>
+<div class="glass-panel-darker p-5 rounded-xl border-none">
+<span class="font-label-md text-label-md text-secondary mb-1 block tracking-wider uppercase text-xs">Ha Long Bay, Vietnam</span>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">The Whispering Karsts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A 45-minute auditory journey through the mist-shrouded limestone pillars, featuring local folklore and ambient sea sounds.</p>
+</div>
+</div>
+</div>
+<!-- Smaller Cards Column -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Small Card 1 -->
+<div class="flex-1 group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-floating transition-all duration-500 min-h-[200px]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A picturesque, sun-drenched cobblestone street winding through an ancient village in Provence, France. The scene is bathed in brilliant, warm sunlight that enhances the high-key, light-mode interface design. Stone buildings with faded pastel shutters line the narrow path, while vibrant green vines creep up the walls. The atmosphere is intimate, historic, and culturally rich, conveying a premium narrative experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC23ZDMHf0Pojfbw4lMbWWpTFDpVHv-24l5HK2EHeeQHKWO9IXP1BbnqLsuwQsUQsHZve4CS36q_nFNjYiG3aMWUNuVDLR_XnFyT1PNlAukMjX_QdB7-nNVBZOa2F0JtSfALIRVP2QlNfqsvPkISnz7LCGMyWvpoVvo8gxfhx3WwtWhDVlWQwgXTyn_UmJATRYOQKRU1bfJAUKpIYcz23Zjdid-JYhfStGTw0DJDpJ71Sa96taKbxKnRuoQohux6uNpm1bmIWXcEM7W"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-4">
+<div class="glass-panel p-3 rounded-lg border-none backdrop-blur-md bg-white/80">
+<span class="font-label-md text-label-md text-secondary block text-xs mb-1">Provence, France</span>
+<h4 class="font-title-lg text-title-lg text-primary text-base">Cobblestone Echoes</h4>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant font-label-md text-label-md text-xs">
+<span class="material-symbols-outlined text-sm">schedule</span> 22 min
+                                </div>
+</div>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="flex-1 group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-floating transition-all duration-500 min-h-[200px]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A sprawling, minimalist desert landscape featuring smooth, undulating sand dunes under a vast, cloudless, bright blue sky. The pristine white and pale gold tones of the sand perfectly complement a sophisticated light-mode UI color palette. The stark shadows cast by the dune ridges add depth while maintaining a serene, expansive, and high-end photographic quality suitable for digital cartography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHEqZarEbVT9TduPclqog50C3ISS1_3klRR83-oj73COMWII7hIx3btzRRWIYO7AJIiXuvvF6L6INGA4BkDUYCOYtlOiwz85dTt44E-qeTvE3_lNjlWxWzxVEl6arv9fRlQ-EgXwPlQIa1WcJ9D__SzVZ-a4W7fgyZ8sWgUswKqrNGn9SVLCckW3zfvCVFXpdI9-xpJtAYyrkTPLtQMMS0fg7U2dQhlmY1KOzoyxgbGDcp3xkCzMeey4s79u67eqDYBKL1x82pTmHf"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-4">
+<div class="glass-panel p-3 rounded-lg border-none backdrop-blur-md bg-white/80">
+<span class="font-label-md text-label-md text-secondary block text-xs mb-1">Namib Desert</span>
+<h4 class="font-title-lg text-title-lg text-primary text-base">Silence of the Dunes</h4>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant font-label-md text-label-md text-xs">
+<span class="material-symbols-outlined text-sm">schedule</span> 1.5 hrs
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Storyteller (Asymmetric Layout) -->
+<section class="w-full bg-surface-container-low py-24 relative overflow-hidden">
+<!-- Subtle Background Pattern -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 2px 2px, #001e40 1px, transparent 0); background-size: 32px 32px;"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 flex flex-col md:flex-row items-center gap-16">
+<!-- Image Column -->
+<div class="w-full md:w-1/2 relative">
+<div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,30,64,0.15)] relative">
+<img class="w-full h-full object-cover" data-alt="A close-up, highly professional portrait of an adventurous storyteller holding vintage audio recording equipment. The individual is positioned against a beautifully blurred background of a dense, sun-dappled temperate forest. The lighting is natural, bright, and flattering, aligning with a premium, authentic travel aesthetic. The mood is focused, creative, and inviting, emphasizing the human element of digital cartography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-mT_Nti8p3MskJcLSDOdlaLZavGH5AZQcQhZ0EYLxDR5xSFuQ4UDv_6K3NG9AX2bbScbWDPGhzhu5R0wTxI6jTo8Obv3vxLo0dFrIBDzMWGGb7i6IMVsr8RGuZOTtWT6iHPh9rqok1vIURA37uXl0NPjIhcdvkWC0Ek_--7W4zPeAqL5ij3mW1pUtxxYmmtp8UbvsACk6d-v-u6srlfkEbshCiQr8MQEyh2LFhb_w5YWE6s8ssyi6_NT4alM3ibp8xbK4HIkyazTi"/>
+<!-- Floating Glass Audio Player Overlay -->
+<div class="absolute bottom-6 left-6 right-6 glass-panel-darker rounded-2xl p-4 flex items-center gap-4">
+<button class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center shadow-floating flex-shrink-0 hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined icon-fill">play_arrow</span>
+</button>
+<div class="flex-grow">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-primary text-xs font-bold">Latest Entry</span>
+<span class="font-label-md text-label-md text-on-surface-variant text-[10px]">12:04</span>
+</div>
+<!-- Pseudo Audio Waveform -->
+<div class="flex items-center gap-1 h-6">
+<div class="w-1 bg-secondary/80 rounded-full h-3"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-5"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-2"></div>
+<div class="w-1 bg-secondary rounded-full h-6"></div>
+<div class="w-1 bg-surface-tint/30 rounded-full h-4"></div>
+<div class="w-1 bg-surface-tint/30 rounded-full h-2"></div>
+<div class="w-1 bg-surface-tint/30 rounded-full h-5"></div>
+<div class="w-1 bg-surface-tint/30 rounded-full h-3"></div>
+<div class="w-1 bg-surface-tint/30 rounded-full h-2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Text Column -->
+<div class="w-full md:w-1/2 flex flex-col items-start">
+<span class="font-label-md text-label-md text-secondary tracking-widest uppercase mb-4 block">Featured Storyteller</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6 leading-tight">
+                        Elias Thorne &amp; The Urban Echoes
+                    </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                        "For me, a map isn't just about roads and borders. It's about the texture of a place. The way a cathedral bell resonates down a narrow alley, or the specific crunch of gravel on a forgotten hiking trail. Vagabond lets me chart these invisible topographies."
+                    </p>
+<div class="flex items-center gap-6">
+<div class="flex -space-x-4">
+<img alt="Subscriber" class="w-10 h-10 rounded-full border-2 border-surface shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBftz8EUKaRI8yfmwv1H_0P-6z2kX2NWa6myxuHP8jKXPEwRcA5PoA6E6dy1xt8op8aD5b9dxCXDZ8dkM2Uu7rSXhIws6CbGd7sC-Z835j9gsS6W6pllDFVZzx35p0KUg94p_AdKfKfCgxpGuriphpjqAizFX9vap2qXiCrKr2Lk2V2w_2CQnjeRc-HQNIGyKxzcmaXHIEwfz4OJDbNcelFqFaQi4-PwyeWANLJA1F-ks7YSf3WUP0wb5TOzezN8X4dSsuhHnlsIxS"/>
+<img alt="Subscriber" class="w-10 h-10 rounded-full border-2 border-surface shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzO5zVUOzccq-RkWXcVtZQRNKeiuQkjlBdrJsWmRKNHCWwSs6Hq2biWl6wKe092M2lYYh98QAYlHvEhk7ax7VCFqoKGRJtkVVu57WuuEzASakIaxC549eB7QSoSd4L4TfdXalFV5lCN58OtXR7Xi553Tx6JE9N_umqfwn8Fb20wUUvEZbBuOUuUZuUKUOQDO2mNg06pqJ832PiBVkeA0T5147URVh9cbtgN9MA-Y-HW0WJvWq0Lhpxv8EWkVUR5aIRSiPrlS0sBv-c"/>
+<img alt="Subscriber" class="w-10 h-10 rounded-full border-2 border-surface shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEgr408uPGFwNkC9OOrSHIiGyzgN77T2ygv0GcF-Tb9MaAN1KORAx3dMpD30Dayuw0BHJ6Yv-BlXOrLaiBsfJHJxdLBWlmu0-tYaBz_RohOkYJMzLKktYcItW3yOo94GVXsM-vm7Y3_zDA0aKHOLn48FC0Q2WRJyRLIISzvvg_xRvGaNFHERrTqR3amrhYO27lHKvKzfdp-wir5-EXNJc0LAv1glnyKpG5XtwX8a0vcT6CW4b2Nxsqekj4MsK6lPuj7XW9DnHgfEen"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Joined by 12k+ listeners</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section (Story Chips & Grids) -->
+<section class="w-full bg-background py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary mb-12">Browse by Medium</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+<!-- Category 1 -->
+<div class="group flex flex-col items-center p-8 rounded-3xl bg-surface-container-lowest border border-surface-variant hover:border-secondary/30 hover:shadow-floating transition-all duration-300 cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 mb-6">
+<span class="material-symbols-outlined text-3xl">photo_camera</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Visual Journeys</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">Curated high-resolution photo essays.</p>
+</div>
+<!-- Category 2 -->
+<div class="group flex flex-col items-center p-8 rounded-3xl bg-surface-container-lowest border border-surface-variant hover:border-secondary/30 hover:shadow-floating transition-all duration-300 cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 mb-6">
+<span class="material-symbols-outlined text-3xl">mic</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Audio Stories</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">Immersive field recordings and narrations.</p>
+</div>
+<!-- Category 3 -->
+<div class="group flex flex-col items-center p-8 rounded-3xl bg-surface-container-lowest border border-surface-variant hover:border-secondary/30 hover:shadow-floating transition-all duration-300 cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 mb-6">
+<span class="material-symbols-outlined text-3xl">edit_document</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Written Reviews</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">In-depth editorial travelogues.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-lowest dark:bg-tertiary w-full py-16 mt-auto">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter items-center">
+<!-- Brand -->
+<div class="flex flex-col items-start gap-4">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">
+                    Vagabond
+                </span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    © 2024 Vagabond Digital Cartography. All rights reserved.
+                </p>
+</div>
+<!-- Links -->
+<div class="md:col-span-2 flex flex-wrap gap-x-8 gap-y-4 justify-start md:justify-end font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Destinations</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Newsletter</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Media Controls - Semantic Shell Context) -->
+<!-- Rendered on mobile as per instructions, acts as persistent ambient media player -->
+<div class="md:hidden bg-white/80 dark:bg-tertiary-container/80 backdrop-blur-2xl text-secondary dark:text-secondary-fixed font-label-md text-label-md fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl rounded-full border border-white/20 shadow-[0_8px_24px_-4px_rgba(0,30,64,0.1)] flex justify-between items-center px-8 py-3 z-50">
+<!-- Tab 1 -->
+<button class="bg-secondary text-on-secondary rounded-full p-3 flex flex-col items-center justify-center hover:bg-primary/5 transition-all scale-98 active:scale-95">
+<span class="material-symbols-outlined mb-1">play_arrow</span>
+<span class="text-[10px] leading-none">Play/Pause</span>
+</button>
+<!-- Tab 2 -->
+<button class="text-primary dark:text-primary-fixed p-3 flex flex-col items-center justify-center hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">linear_scale</span>
+<span class="text-[10px] leading-none">Progress</span>
+</button>
+<!-- Tab 3 -->
+<button class="text-primary dark:text-primary-fixed p-3 flex flex-col items-center justify-center hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">volume_up</span>
+<span class="text-[10px] leading-none">Volume</span>
+</button>
+</div>
+<!-- Keyframe Animations for initial load feel -->
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body></html>
